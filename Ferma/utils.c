@@ -331,7 +331,7 @@ void save_game(Player* p, int day, int hour)
 	fprintf(f, "%s\n", p->name);
 	fprintf(f, "%d %d %d %d %d\n", p->hp, p->max_hp, p->stamina, p->max_stamina, p->gold);
 	fprintf(f, "%d %d %d %d\n", p->attack, p->defense, p->cls.bonus_hp, p->cls.bonus_stamina);
-	fprintf(f, "%d %d %d %d %d %d\n", p->cls.farmer_bonus, p->cls.lumberjack_bonus, p->cls.miner_bonus, p->cls.scout_bonus, p->x, p->y);
+	fprintf(f, "%d %d %d %d\n", p->cls.farmer_bonus, p->cls.lumberjack_bonus, p->cls.miner_bonus, p->cls.scout_bonus);
 	for (int i = 0; i < MAX_ITEMS; i++) {
 		fprintf(f, "%d ", p->inventory[i]);
 	}
@@ -360,7 +360,7 @@ int load_game(Player** p, int* day, int* hour)
 	fscanf(f, "%31s", (*p)->name);
 	fscanf(f, "%d %d %d %d %d", &(*p)->hp, &(*p)->max_hp, &(*p)->stamina, &(*p)->max_stamina, &(*p)->gold);
 	fscanf(f, "%d %d %d %d", &(*p)->attack, &(*p)->defense, &(*p)->cls.bonus_hp, &(*p)->cls.bonus_stamina);
-	fscanf(f, "%d %d %d %d %d %d", &(*p)->cls.farmer_bonus, &(*p)->cls.lumberjack_bonus, &(*p)->cls.miner_bonus, &(*p)->cls.scout_bonus, &(*p)->x, &(*p)->y);
+	fscanf(f, "%d %d %d %d ", &(*p)->cls.farmer_bonus, &(*p)->cls.lumberjack_bonus, &(*p)->cls.miner_bonus, &(*p)->cls.scout_bonus);
 	for (int i = 0; i < MAX_ITEMS; i++) {
 		fscanf(f, "%d", &(*p)->inventory[i]);
 	}

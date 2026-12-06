@@ -43,10 +43,22 @@ int main(int argc, char* argv[])
 		printf("[10] Отправиться в приключение \n");
 		printf("[S] Сохранить персонажа \n");
 		printf("[L] Загрузить персонажа \n");
-		if (!fool_check(scanf("%d", &userAction))) //Запрашиваем пункт меню с проверкой на дурака
+
+		char input[10];
+		if (scanf("%9s", input) != 1) continue;
+		clear_buffer();
+
+		if (input[0] == 'S' || input[0] == 's') 
 		{
-			continue;
+			save_game(my_player, current_day, current_hour); continue; 
 		}
+		if (input[0] == 'L' || input[0] == 'l') 
+		{
+			load_game(&my_player, &current_day, &current_hour); continue; 
+		}
+
+		userAction = atoi(input);
+
 		switch ((MenuOption)userAction)
 		{
 		case MENU_TIME:
