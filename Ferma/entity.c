@@ -82,6 +82,7 @@ void entity_damage(Entity* e, Player* p, char* out_message)
 	}
 	else if (e->type == ENT_HEAL)
 	{
+		p->stats.total_resources++;
 		p->y = e->y;
 		p->x = e->x;
 		e->is_alive = 0;
