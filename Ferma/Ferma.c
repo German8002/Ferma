@@ -59,6 +59,13 @@ int main(int argc, char* argv[])
 
 		userAction = atoi(input);
 
+		if (userAction == 0 && strcmp(input, "0") != 0)
+		{
+			printf("Неверный ввод! Введите число.\n");
+			userAction = -1;
+			continue; 
+		}
+
 		switch ((MenuOption)userAction)
 		{
 		case MENU_TIME:

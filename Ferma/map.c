@@ -544,6 +544,7 @@ void start_adventure(Player* p, int* day, int* hour)
 		{
 			if (map->cells[p->y][p->x] == 'D')
 			{
+				p->stats.total_time += (int)difftime(time(NULL), start_time);
 				FILE* f = fopen("diary.txt", "a");
 				if (f) {
 					fprintf(f, "\n=== ОТЧЁТ О ПОХОДЕ ===\n");
@@ -666,6 +667,15 @@ void start_adventure(Player* p, int* day, int* hour)
 
 				time_t end_time = time(NULL);
 				double elapsed = difftime(end_time, start_time);
+				p->stats.total_time += (int)elapsed;
+				if (p->stats.floor_time_record == 0 || (int)elapsed < p->stats.floor_time_record) 
+				{
+					p->stats.floor_time_record = (int)elapsed;
+				}
+				if (map->level > p->stats.max_floor) 
+				{
+					p->stats.max_floor = map->level;
+				}
 				sprintf(message, "Вы поднялись на %d этаж! Награда: %d золота.Этаж пройден за %.0f сек", map->level, reward, elapsed);
 				start_time = time(NULL);
 				event_msg = 1;
@@ -725,6 +735,7 @@ void start_adventure(Player* p, int* day, int* hour)
 
 		if (p->hp <= 0)
 		{
+			p->stats.total_time += (int)difftime(time(NULL), start_time);
 			system("cls");
 			printf("\nВы погибли! Игра окончена.\n");
 
@@ -745,6 +756,7 @@ void start_adventure(Player* p, int* day, int* hour)
 
 		if (p->stamina <= 0 || *hour == 2)
 		{
+			p->stats.total_time += (int)difftime(time(NULL), start_time);
 			system("cls");
 			if (p->stamina <= 0)
 				printf("\nВы упали без сил! Спасательная служба доставляет вас домой.\n");
