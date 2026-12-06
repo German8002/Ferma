@@ -73,6 +73,7 @@ void entity_damage(Entity* e, Player* p, char* out_message)
 				sprintf(out_message, "Вы разрубили объект и получили: %s!", item_names[e->drop_item_id]);
 			else
 				sprintf(out_message, "Рюкзак полон! Ресурс пропал.");
+			p->stats.total_resources++;
 		}
 		else
 		{
@@ -98,12 +99,14 @@ void entity_damage(Entity* e, Player* p, char* out_message)
 		int hero_dmg = p->attack - (e->defense / 2);
 		if (hero_dmg < 1) hero_dmg = 1;
 		e->hp -= hero_dmg;
+		if (hero_dmg > p->stats.max_damage) p->stats.max_damage = hero_dmg;
 
 		if (e->hp <= 0)
 		{
 			e->is_alive = 0;
 			int gold_reward = 5;
 			p->gold += gold_reward;
+			p->stats.total_monsters++;
 
 			char loot_msg[100] = "";
 			if (rand() % 100 < 25)
@@ -128,6 +131,7 @@ void entity_damage(Entity* e, Player* p, char* out_message)
 			int mon_dmg = e->attack - (p->defense / 2);
 			if (mon_dmg < 1) mon_dmg = 1;
 			p->hp -= mon_dmg;
+			if (mon_dmg > p->stats.max_hurt) p->stats.max_hurt = mon_dmg;
 			sprintf(out_message, "Вы ударили монстра на %d! Монстр бьёт в ответ на %d!", hero_dmg, mon_dmg);
 		}
 	}
