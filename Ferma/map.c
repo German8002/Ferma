@@ -600,12 +600,15 @@ void start_adventure(Player* p, int* day, int* hour)
 
 		if (target == '#')
 		{
+			p->stats.steps++;
 			sprintf(message, "Там стена!");
 			event_msg = 1;
 		}
 		else if (ent_index != -1)
 		{
 			Entity* e = &map->entities[ent_index];
+
+			p->stats.steps++;
 
 			entity_damage(e, p, message); // Просто бьем сущность, а всю инфу о луте и смерти она сама запишет в message
 			event_msg = 1;
@@ -623,6 +626,8 @@ void start_adventure(Player* p, int* day, int* hour)
 		{
 			p->y = next_y;
 			p->x = next_x;
+
+			p->stats.steps++;
 
 			int stamina_cost = 1;
 			if (p->cls.scout_bonus && (rand() % 100) < 50) stamina_cost = 0;

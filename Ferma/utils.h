@@ -27,3 +27,5 @@ void read_file(void);
 void diary_writer(Player* p);
 void map_unpacker(void);
 void compare_items(Player* p);
+void save_game(Player* p, int day, int hour);
+int load_game(Player** p, int* day, int* hour);

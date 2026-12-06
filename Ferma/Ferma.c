@@ -10,7 +10,7 @@
 #include "player.h"
 #include "entity.h"
 
-int main()
+int main(int argc, char* argv[])
 {
 	SetConsoleCP(65001); //Эта, а также следующая строчка были созданы для грамматной работы консоли(у меня работает только так)
 	SetConsoleOutputCP(65001);
@@ -18,6 +18,15 @@ int main()
 	read_file();
 	Player* my_player = NULL;
 	int userAction = -1;
+
+	if (argc > 1) 
+	{
+		if (load_game(&my_player, &current_day, &current_hour)) 
+		{
+			printf("Персонаж %s загружен из аргументов\n", my_player->name);
+		}
+	}
+
 	do
 	{
 		printf("Привет, странник! \n");
@@ -32,6 +41,8 @@ int main()
 		printf("[8] Записать состояние в дневник фермера (diary.txt) \n");
 		printf("[9] Распаковщик карты \n");
 		printf("[10] Отправиться в приключение \n");
+		printf("[S] Сохранить персонажа \n");
+		printf("[L] Загрузить персонажа \n");
 		if (!fool_check(scanf("%d", &userAction))) //Запрашиваем пункт меню с проверкой на дурака
 		{
 			continue;

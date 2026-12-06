@@ -317,3 +317,58 @@ void compare_items(Player* p)
 		printf("нет");
 	printf("\n");
 }
+void save_game(Player* p, int day, int hour)
+{
+	if (p == NULL) {
+		printf("Нет персонажа для сохранения!\n");
+		return;
+	}
+	FILE* f = fopen("save.txt", "w");
+	if (f == NULL) {
+		printf("Ошибка создания файла сохранения!\n");
+		return;
+	}
+	fprintf(f, "%s\n", p->name);
+	fprintf(f, "%d %d %d %d %d\n", p->hp, p->max_hp, p->stamina, p->max_stamina, p->gold);
+	fprintf(f, "%d %d %d %d\n", p->attack, p->defense, p->cls.bonus_hp, p->cls.bonus_stamina);
+	fprintf(f, "%d %d %d %d %d %d\n", p->cls.farmer_bonus, p->cls.lumberjack_bonus, p->cls.miner_bonus, p->cls.scout_bonus, p->x, p->y);
+	for (int i = 0; i < MAX_ITEMS; i++) {
+		fprintf(f, "%d ", p->inventory[i]);
+	}
+	fprintf(f, "\n");
+	fprintf(f, "%d %d %d %d %d %d %d %d\n",
+		p->stats.steps, p->stats.total_resources, p->stats.total_monsters, p->stats.max_floor,
+		p->stats.max_damage, p->stats.max_hurt, p->stats.floor_time_record, p->stats.total_time);
+	fprintf(f, "%d %d\n", day, hour);
+	fclose(f);
+	printf("Игра успешно сохранена в save.txt!\n");
+}
+
+int load_game(Player** p, int* day, int* hour)
+{
+	FILE* f = fopen("save.txt", "r");
+	if (f == NULL) {
+		printf("Файл сохранения не найден!\n");
+		return 0;
+	}
+	if (*p != NULL) delete_player(p);
+	*p = (Player*)malloc(sizeof(Player));
+	if (*p == NULL) {
+		fclose(f);
+		return 0;
+	}
+	fscanf(f, "%31s", (*p)->name);
+	fscanf(f, "%d %d %d %d %d", &(*p)->hp, &(*p)->max_hp, &(*p)->stamina, &(*p)->max_stamina, &(*p)->gold);
+	fscanf(f, "%d %d %d %d", &(*p)->attack, &(*p)->defense, &(*p)->cls.bonus_hp, &(*p)->cls.bonus_stamina);
+	fscanf(f, "%d %d %d %d %d %d", &(*p)->cls.farmer_bonus, &(*p)->cls.lumberjack_bonus, &(*p)->cls.miner_bonus, &(*p)->cls.scout_bonus, &(*p)->x, &(*p)->y);
+	for (int i = 0; i < MAX_ITEMS; i++) {
+		fscanf(f, "%d", &(*p)->inventory[i]);
+	}
+	fscanf(f, "%d %d %d %d %d %d %d %d",
+		&(*p)->stats.steps, &(*p)->stats.total_resources, &(*p)->stats.total_monsters, &(*p)->stats.max_floor,
+		&(*p)->stats.max_damage, &(*p)->stats.max_hurt, &(*p)->stats.floor_time_record, &(*p)->stats.total_time);
+	fscanf(f, "%d %d", day, hour);
+	fclose(f);
+	printf("Игра успешно загружена!\n");
+	return 1;
+}

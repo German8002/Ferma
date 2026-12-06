@@ -135,7 +135,19 @@ void print_player_card(Player* p, int day, int hour, char item_names[MAX_ITEMS][
     printf("Выносливость: %d/%d\n", p->stamina, p->max_stamina);
     printf("Золото: %d\n", p->gold);
     printf("Текущее время: День %d, %02d:00\n", day, hour);
+    printf("Шагов сделано: %d\n", p->stats.steps);
+    printf("Добыто ресурсов: %d\n", p->stats.total_resources);
+    printf("Побеждено монстров: %d\n", p->stats.total_monsters);
+    printf("Максимальный этаж: %d\n", p->stats.max_floor);
+    printf("Макс. нанесённый урон: %d\n", p->stats.max_damage);
+    printf("Макс. полученный урон: %d\n", p->stats.max_hurt);
 
+    if (p->stats.floor_time_record > 0)
+        printf("Рекорд скорости этажа: %d сек.\n", p->stats.floor_time_record);
+    else
+        printf("Рекорд скорости этажа: нет\n");
+
+    printf("Общее время в игре: %d мин. %d сек.\n", p->stats.total_time / 60, p->stats.total_time % 60);
     const char* prof_name = "Неизвестно"; // на случай, если флаги сбились
     if (p->cls.farmer_bonus)          prof_name = "Фермер";
     else if (p->cls.lumberjack_bonus) prof_name = "Лесоруб";
