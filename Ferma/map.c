@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
+#include <time.h>
 #include "map.h"
 #include "player.h"
 #include "utils.h"
@@ -468,6 +469,7 @@ void rebuild_right_half(Map* m, int vertical, int player_y, int player_x)
 
 void start_adventure(Player* p, int* day, int* hour)
 {
+	time_t start_time = time(NULL);
 	if (p == NULL || day == NULL || hour == NULL)
 	{
 		printf("Сначала создайте персонажа!\n");
@@ -657,7 +659,10 @@ void start_adventure(Player* p, int* day, int* hour)
 				if (p->cls.lumberjack_bonus) reward += 2;
 				p->gold += reward;
 
-				sprintf(message, "Вы поднялись на %d этаж! Награда: %d золота.", map->level, reward);
+				time_t end_time = time(NULL);
+				double elapsed = difftime(end_time, start_time);
+				sprintf(message, "Вы поднялись на %d этаж! Награда: %d золота.Этаж пройден за %.0f сек", map->level, reward, elapsed);
+				start_time = time(NULL);
 				event_msg = 1;
 			}
 		}

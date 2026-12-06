@@ -107,6 +107,15 @@ void create_player(Player** p)
     (*p)->gold = 0;
     (*p)->attack = 5;
     (*p)->defense = 2;
+
+    (*p)->stats.steps = 0;
+    (*p)->stats.total_resources = 0;
+    (*p)->stats.total_monsters = 0;
+    (*p)->stats.max_floor = 1;
+    (*p)->stats.max_damage = 0;
+    (*p)->stats.max_hurt = 0;
+    (*p)->stats.floor_time_record = 0;
+    (*p)->stats.total_time = 0;
     int start_inventory[MAX_ITEMS] = { 0,1,2,3,4,5,6,7,8,9 }; // ID предметов
     for (int i = 0; i < MAX_ITEMS; i++) 
     {

@@ -39,7 +39,21 @@ typedef struct
     int attack;
     int defense;
     Profession_desc cls;
+    Stats stats;
 } Player;
+
+typedef struct
+{
+    int steps;
+    int total_resources;
+    int total_monsters;
+    int max_floor;
+    int max_damage;
+    int max_hurt;
+    int floor_time_record;
+    int total_time;
+} Stats;
+
 
 void handle_create_player(Player** p);
 void delete_player(Player** p);
