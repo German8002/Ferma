@@ -50,11 +50,11 @@ int main(int argc, char* argv[])
 
 		if (input[0] == 'S' || input[0] == 's') 
 		{
-			save_game(my_player, current_day, current_hour); continue; 
+			save_game_all(my_player, current_day, current_hour); continue;
 		}
 		if (input[0] == 'L' || input[0] == 'l') 
 		{
-			load_game(&my_player, &current_day, &current_hour); continue; 
+			load_game_menu(&my_player, &current_day, &current_hour); continue;
 		}
 
 		userAction = atoi(input);

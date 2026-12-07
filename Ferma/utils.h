@@ -29,3 +29,7 @@ void map_unpacker(void);
 void compare_items(Player* p);
 void save_game(Player* p, int day, int hour);
 int load_game(Player** p, int* day, int* hour);
+void save_game_binary(Player* p, int day, int hour);
+int load_game_binary(Player** p, int* day, int* hour);
+void save_game_all(Player* p, int day, int hour);
+void load_game_menu(Player** p, int* day, int* hour);

@@ -319,12 +319,14 @@ void compare_items(Player* p)
 }
 void save_game(Player* p, int day, int hour)
 {
-	if (p == NULL) {
+	if (p == NULL) 
+	{
 		printf("Нет персонажа для сохранения!\n");
 		return;
 	}
 	FILE* f = fopen("save.txt", "w");
-	if (f == NULL) {
+	if (f == NULL) 
+	{
 		printf("Ошибка создания файла сохранения!\n");
 		return;
 	}
@@ -332,7 +334,8 @@ void save_game(Player* p, int day, int hour)
 	fprintf(f, "%d %d %d %d %d\n", p->hp, p->max_hp, p->stamina, p->max_stamina, p->gold);
 	fprintf(f, "%d %d %d %d\n", p->attack, p->defense, p->cls.bonus_hp, p->cls.bonus_stamina);
 	fprintf(f, "%d %d %d %d\n", p->cls.farmer_bonus, p->cls.lumberjack_bonus, p->cls.miner_bonus, p->cls.scout_bonus);
-	for (int i = 0; i < MAX_ITEMS; i++) {
+	for (int i = 0; i < MAX_ITEMS; i++) 
+	{
 		fprintf(f, "%d ", p->inventory[i]);
 	}
 	fprintf(f, "\n");
@@ -347,13 +350,15 @@ void save_game(Player* p, int day, int hour)
 int load_game(Player** p, int* day, int* hour)
 {
 	FILE* f = fopen("save.txt", "r");
-	if (f == NULL) {
+	if (f == NULL) 
+	{
 		printf("Файл сохранения не найден!\n");
 		return 0;
 	}
 	if (*p != NULL) delete_player(p);
 	*p = (Player*)malloc(sizeof(Player));
-	if (*p == NULL) {
+	if (*p == NULL) 
+	{
 		fclose(f);
 		return 0;
 	}
@@ -361,7 +366,8 @@ int load_game(Player** p, int* day, int* hour)
 	fscanf(f, "%d %d %d %d %d", &(*p)->hp, &(*p)->max_hp, &(*p)->stamina, &(*p)->max_stamina, &(*p)->gold);
 	fscanf(f, "%d %d %d %d", &(*p)->attack, &(*p)->defense, &(*p)->cls.bonus_hp, &(*p)->cls.bonus_stamina);
 	fscanf(f, "%d %d %d %d ", &(*p)->cls.farmer_bonus, &(*p)->cls.lumberjack_bonus, &(*p)->cls.miner_bonus, &(*p)->cls.scout_bonus);
-	for (int i = 0; i < MAX_ITEMS; i++) {
+	for (int i = 0; i < MAX_ITEMS; i++) 
+	{
 		fscanf(f, "%d", &(*p)->inventory[i]);
 	}
 	fscanf(f, "%d %d %d %d %d %d %d %d",
@@ -371,4 +377,105 @@ int load_game(Player** p, int* day, int* hour)
 	fclose(f);
 	printf("Игра успешно загружена!\n");
 	return 1;
+}
+void save_game_binary(Player* p, int day, int hour)
+{
+	if (p == NULL) {
+		printf("Нет персонажа для сохранения!\n");
+		return;
+	}
+	FILE* f = fopen("save.bin", "wb");
+	if (f == NULL) 
+	{
+		printf("Ошибка создания бинарного файла!\n");
+		return;
+	}
+	fwrite(&day, sizeof(int), 1, f);
+	fwrite(&hour, sizeof(int), 1, f);
+	fwrite(p, sizeof(Player), 1, f);
+	fclose(f);
+	printf("Игра сохранена в save.bin (бинарный формат)!\n");
+}
+
+int load_game_binary(Player** p, int* day, int* hour)
+{
+	FILE* f = fopen("save.bin", "rb");
+	if (f == NULL) 
+	{
+		printf("Бинарный файл сохранения не найден!\n");
+		return 0;
+	}
+	if (*p != NULL) delete_player(p);
+	*p = (Player*)malloc(sizeof(Player));
+	if (*p == NULL) {
+		fclose(f);
+		return 0;
+	}
+	fread(day, sizeof(int), 1, f);
+	fread(hour, sizeof(int), 1, f);
+	fread(*p, sizeof(Player), 1, f);
+	fclose(f);
+	printf("Игра загружена из save.bin (бинарный формат)!\n");
+	return 1;
+}
+void save_game_all(Player* p, int day, int hour)
+{
+	if (p == NULL) {
+		printf("Нет персонажа для сохранения!\n");
+		return;
+	}
+	save_game(p, day, hour);
+	save_game_binary(p, day, hour);
+	FILE* f_txt = fopen("save.txt", "rb");
+	FILE* f_bin = fopen("save.bin", "rb");
+	if (f_txt && f_bin) {
+		fseek(f_txt, 0, SEEK_END);
+		fseek(f_bin, 0, SEEK_END);
+		long size_txt = ftell(f_txt);
+		long size_bin = ftell(f_bin);
+		printf("\n=== СРАВНЕНИЕ ФОРМАТОВ ===\n");
+		printf("Текстовый (save.txt): %ld байт\n", size_txt);
+		printf("Бинарный (save.bin):  %ld байт\n", size_bin);
+		if (size_bin < size_txt) 
+		{
+			printf("Бинарный формат сэкономил %ld байт!\n", size_txt - size_bin);
+		}
+		else 
+		{
+			printf("Текстовый формат оказался меньше на %ld байт!\n", size_bin - size_txt);
+		}
+		fclose(f_txt);
+		fclose(f_bin);
+	}
+}
+void load_game_menu(Player** p, int* day, int* hour)
+{
+	printf("\n=== ЗАГРУЗКА ===\n");
+	printf("[1] Текстовый (save.txt)\n");
+	printf("[2] Бинарный (save.bin)\n");
+	printf("Ваш выбор: ");
+
+	int format;
+	if (!fool_check(scanf("%d", &format))) 
+	{
+		return;
+	}
+	switch (format)
+	{
+	case 1:
+	{
+		load_game(p, day, hour);
+		break;
+	}
+	case 2:
+	{
+		load_game_binary(p, day, hour);
+		break;
+	}
+	default:
+	{
+		printf("Неверный формат. Загрузка отменена.\n");
+		break;
+	}
+	}
 }
