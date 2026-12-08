@@ -61,7 +61,7 @@ int main(int argc, char* argv[])
 
 		if (userAction == 0 && strcmp(input, "0") != 0)
 		{
-			printf("Неверный ввод! Введите число.\n");
+			printf("Неверный ввод!\n");
 			userAction = -1;
 			continue; 
 		}
