@@ -19,14 +19,23 @@ int main(int argc, char* argv[])
 	Player* my_player = NULL;
 	int userAction = -1;
 
-	if (argc > 1) 
+	if (argc > 1)
 	{
-		if (load_game(&my_player, &current_day, &current_hour)) 
+		if (strstr(argv[1], ".bin") != NULL)
 		{
-			printf("Персонаж %s загружен из аргументов\n", my_player->name);
+			if (load_game_binary(&my_player, &current_day, &current_hour))
+			{
+				printf("Персонаж %s загружен из аргументов (бинарный)\n", my_player->name);
+			}
+		}
+		if (strstr(argv[1], ".txt") != NULL)
+		{
+			if (load_game(&my_player, &current_day, &current_hour))
+			{
+				printf("Персонаж %s загружен из аргументов (текстовый)\n", my_player->name);
+			}
 		}
 	}
-
 	do
 	{
 		printf("Привет, странник! \n");
